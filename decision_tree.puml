@@ -1,0 +1,66 @@
+@startuml
+skinparam ActivityBackgroundColor #EEF2FF
+skinparam ActivityBorderColor #4A6FA5
+skinparam ActivityFontSize 12
+skinparam ArrowColor #333333
+skinparam ActivityDiamondBackgroundColor #FFF8DC
+skinparam ActivityDiamondBorderColor #DAA520
+
+start
+
+:What operation do you need?;
+
+if (Searching or Sorting?) then (Searching)
+
+  if (Is the data already sorted?) then (Yes)
+    #90EE90:**BINARY SEARCH**\nO(log n) worst case\nRequires sorted input;
+    stop
+  else (No)
+    #90EE90:**SEQUENTIAL SEARCH**\nO(n) worst case\nNo preconditions needed;
+    stop
+  endif
+
+else (Sorting)
+
+  if (Is data nearly sorted?\n(~90% in correct order)) then (Yes)
+    #90EE90:**INSERTION SORT**\nO(n) on nearly sorted input\nO(1) space, stable;
+    stop
+  else (No)
+
+    if (Is input size very small?\n(n < 50)) then (Yes)
+      #90EE90:**BUBBLE SORT** or **INSERTION SORT**\nSimple to implement\nO(n2) acceptable at tiny scale;
+      stop
+    else (No)
+
+      if (Need frequent access to\nmin or max element?) then (Yes)
+        #90EE90:**HEAP (Priority Queue)**\nO(1) min/max retrieval\nO(log n) insertion;
+        stop
+      else (No)
+
+        if (Is memory strictly limited?\n(only O(1) extra space allowed)) then (Yes)
+
+          if (Must guarantee O(n log n)\nin the worst case?) then (Yes)
+            #90EE90:**HEAP SORT**\nO(n log n) guaranteed\nO(1) space\nNot stable;
+            stop
+          else (No)
+            #90EE90:**QUICK SORT**\nO(n log n) average\nO(1) space\nO(n2) worst case risk;
+            stop
+          endif
+
+        else (No, memory is available)
+
+          if (Is stability required?\n(equal elements keep original order)) then (Yes)
+            #90EE90:**MERGE SORT**\nO(n log n) guaranteed\nO(n) extra space\nStable;
+            stop
+          else (No)
+            #90EE90:**QUICK SORT**\nFastest in practice\nO(n log n) average\nNot stable;
+            stop
+          endif
+
+        endif
+      endif
+    endif
+  endif
+endif
+
+@enduml

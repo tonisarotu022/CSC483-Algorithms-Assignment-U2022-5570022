@@ -1,0 +1,17 @@
+# Compiled Java class files
+*.class
+
+# IDE folders
+.idea/
+.vscode/
+*.iml
+*.project
+*.classpath
+
+# macOS noise
+.DS_Store
+
+# Build output folders
+out/
+bin/
+build/
